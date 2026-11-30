@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Café Central</title>
+<meta name="description" content="Café Central: menú, horario, ubicación y contacto.">
+<style>
+  :root {
+    --fondo: #fbf5ec;
+    --tarjeta: #ffffff;
+    --texto: #3b2a20;
+    --suave: #6e5646;
+    --acento: #b5562b;
+    --acento-oscuro: #8f3f1c;
+    --linea: #ead9c4;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  a { color: var(--acento-oscuro); }
+
+  /* Navegación */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--texto);
+    overflow-x: auto;
+  }
+  nav ul {
+    list-style: none; margin: 0 auto; padding: 0 8px;
+    display: flex; flex-wrap: wrap; justify-content: center; max-width: 760px;
+  }
+  nav a {
+    display: block; padding: 14px 7px;
+    color: #fbe9d6; text-decoration: none; font-size: 15px; white-space: nowrap;
+  }
+  nav a:hover, nav a:focus { color: #fff; text-decoration: underline; }
+  @media (max-width: 480px) {
+    nav ul { padding: 0 4px; }
+    nav a { padding: 14px 5px; font-size: 14px; }
+  }
+
+  /* Inicio */
+  header {
+    background: linear-gradient(160deg, #8f3f1c, #c8743f);
+    color: #fff; text-align: center;
+    padding: 56px 16px 64px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 2.4rem; line-height: 1.2; }
+  header p { margin: 0 auto 28px; max-width: 30em; font-size: 1.1rem; }
+
+  .boton {
+    display: inline-block;
+    background: var(--acento); color: #fff;
+    padding: 14px 28px; border-radius: 999px;
+    font-weight: 700; text-decoration: none; font-size: 1.05rem;
+    min-height: 48px;
+  }
+  .boton:hover, .boton:focus { background: var(--acento-oscuro); }
+  header .boton { background: #fff; color: var(--acento-oscuro); }
+  header .boton:hover, header .boton:focus { background: #fbe9d6; }
+
+  main { max-width: 760px; margin: 0 auto; padding: 0 16px 48px; }
+  section { padding-top: 40px; scroll-margin-top: 56px; }  h2 { font-size: 1.6rem; margin: 0 0 16px; color: var(--acento-oscuro); }
+
+  .tarjeta {
+    background: var(--tarjeta);
+    border: 1px solid var(--linea);
+    border-radius: 14px;
+    padding: 20px;
+  }
+
+  /* Menú */
+  .menu { list-style: none; margin: 0; padding: 0; }
+  .menu li {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+    padding: 14px 0; border-bottom: 1px dashed var(--linea);
+  }
+  .menu li:last-child { border-bottom: 0; }
+  .precio { font-weight: 700; color: var(--acento-oscuro); white-space: nowrap; }
+
+  /* Desayunos para oficinas */
+  .paquetes { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 700px) { .paquetes { grid-template-columns: repeat(3, 1fr); } }
+  .paquete h3 { margin: 0 0 8px; font-size: 1.25rem; }
+  .paquete ul { margin: 0; padding-left: 1.2em; }
+  .paquete .minimo { margin: 12px 0 0; color: var(--suave); font-size: 16px; }
+
+  /* Horario */
+  .horario { width: 100%; border-collapse: collapse; }
+  .horario td { padding: 10px 0; border-bottom: 1px solid var(--linea); }
+  .horario tr:last-child td { border-bottom: 0; }
+  .horario td:last-child { text-align: right; }
+
+  .pasos { margin: 0; padding-left: 1.3em; }
+  .pasos li { margin-bottom: 8px; }
+
+  .acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+
+  footer {
+    text-align: center; color: var(--suave);
+    padding: 24px 16px 40px; font-size: 15px;
+  }
+</style>
+</head>
+<body>
+
+<nav aria-label="Secciones">
+  <ul>
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#menu">Menú</a></li>
+    <li><a href="#oficinas">Oficinas</a></li>
+    <li><a href="#horario">Horario</a></li>
+    <li><a href="#ubicacion">Ubicación</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<header id="inicio">
+  <h1>Café Central</h1>
+  <p>El café de tu barrio. Mira el menú y haz tu pedido por WhatsApp o llamando.</p>
+  <a class="boton" href="#contacto">Hacer un pedido</a>
+</header>
+
+<main>
+
+  <section id="menu">
+    <h2>Menú</h2>
+    <div class="tarjeta">
+      <ul class="menu">
+        <li><span>Espresso</span><span class="precio">$2.50</span></li>
+        <li><span>Capuchino</span><span class="precio">$3.75</span></li>
+        <li><span>Latte</span><span class="precio">$4.00</span></li>
+        <li><span>Croissant de mantequilla</span><span class="precio">$3.25</span></li>
+        <li><span>Pastel de chocolate</span><span class="precio">$4.50</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="oficinas">
+    <h2>Desayunos para oficinas</h2>
+    <p style="margin-top:0">Llevamos el desayuno a tu oficina. Elige un paquete y pídenos una cotización.</p>
+    <!-- PENDIENTE: confirmar el mínimo de personas de cada paquete -->
+    <div class="paquetes">
+      <div class="tarjeta paquete">
+        <h3>Básico</h3>
+        <ul>
+          <li>Café americano o espresso</li>
+          <li>Croissant de mantequilla</li>
+        </ul>
+        <p class="minimo">Desde 5 personas</p>
+      </div>
+      <div class="tarjeta paquete">
+        <h3>Clásico</h3>
+        <ul>
+          <li>Capuchino o latte</li>
+          <li>Croissant de mantequilla</li>
+          <li>Fruta</li>
+        </ul>
+        <p class="minimo">Desde 8 personas</p>
+      </div>
+      <div class="tarjeta paquete">
+        <h3>Ejecutivo</h3>
+        <ul>
+          <li>Bebida a elegir</li>
+          <li>Croissant de mantequilla</li>
+          <li>Pastel de chocolate</li>
+          <li>Jugo</li>
+        </ul>
+        <p class="minimo">Desde 10 personas</p>
+      </div>
+    </div>
+    <!-- PENDIENTE: cambiar pedidos@cafecentral.com por el correo real -->
+    <div class="acciones">
+      <a class="boton" href="mailto:pedidos@cafecentral.com?subject=Cotizaci%C3%B3n%20de%20desayunos&amp;body=Paquete%3A%20%0D%0AN%C3%BAmero%20de%20personas%3A%20%0D%0AFecha%20y%20hora%3A%20%0D%0AEmpresa%20y%20direcci%C3%B3n%3A%20%0D%0AComentarios%3A%20">Pedir cotización por correo</a>
+    </div>
+  </section>
+
+  <section id="horario">
+    <h2>Horario</h2>
+    <div class="tarjeta">
+      <!-- PENDIENTE: confirmar el horario real -->
+      <table class="horario">
+        <tr><td>Lunes a viernes</td><td>7:00 a 19:00</td></tr>
+        <tr><td>Sábado</td><td>8:00 a 15:00</td></tr>
+        <tr><td>Domingo</td><td>Cerrado</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="ubicacion">
+    <h2>Ubicación</h2>
+    <div class="tarjeta">
+      <!-- PENDIENTE: poner la dirección real (aquí y en el enlace del mapa) -->
+      <p style="margin-top:0"><strong>Calle Principal 123, Centro</strong></p>
+      <a class="boton" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+Principal+123" target="_blank" rel="noopener">Abrir en el mapa</a>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <h2>Contacto y pedidos</h2>
+    <div class="tarjeta">
+      <ol class="pasos">
+        <li>Elige tus productos del menú.</li>
+        <li>Escríbenos por WhatsApp o llámanos con tu pedido y tu nombre.</li>
+        <li>Te avisamos cuando esté listo para recoger.</li>
+      </ol>
+      <!-- PENDIENTE: cambiar 5215500000000 por el número real (código de país + número, sin espacios ni signos) -->
+      <div class="acciones">
+        <a class="boton" href="https://wa.me/5215500000000?text=Hola%20Caf%C3%A9%20Central%2C%20quiero%20hacer%20un%20pedido%3A" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <a class="boton" href="tel:+5215500000000">Llamar</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>© Café Central</footer>
+
+</body>
+</html>
